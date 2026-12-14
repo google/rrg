@@ -160,7 +160,10 @@ version = "0.3.1"
 optional = true
 
 [dev-dependencies.rand]
-version = "0.8.5"
+version = "0.10.5"
+
+[dev-dependencies.rand_core]
+version = "0.10.1"
 
 [dev-dependencies.tempfile]
 version = "3.13.0"
@@ -193,11 +196,12 @@ features = [
 ]
 
 [dependencies.ed25519-dalek]
-version = "2.1.1"
+version = "3.0.0"
 
 [dev-dependencies.ed25519-dalek]
-version = "2.1.1"
+version = "3.0.0"
 features = [
+    "alloc",
     "rand_core",
 ]
 

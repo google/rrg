@@ -1686,7 +1686,9 @@ echo 'Hello, world!'
 
     #[test]
     fn args_from_proto_args_signed() {
-        let signing_key = ed25519_dalek::SigningKey::generate(&mut rand::rngs::OsRng);
+        let signing_key = ed25519_dalek::SigningKey::generate(
+            &mut rand_core::UnwrapErr(rand::rngs::SysRng)
+        );
 
         let mut command_proto = rrg_proto::execute_signed_command::Command::new();
         command_proto.mut_path().set_raw_bytes(b"/foo/bar".into());
@@ -1722,7 +1724,9 @@ echo 'Hello, world!'
 
     #[test]
     fn args_from_proto_args_unsigned() {
-        let signing_key = ed25519_dalek::SigningKey::generate(&mut rand::rngs::OsRng);
+        let signing_key = ed25519_dalek::SigningKey::generate(
+            &mut rand_core::UnwrapErr(rand::rngs::SysRng)
+        );
 
         let mut command_proto = rrg_proto::execute_signed_command::Command::new();
         command_proto.mut_path().set_raw_bytes(b"/foo/bar".into());
@@ -1756,7 +1760,9 @@ echo 'Hello, world!'
 
     #[test]
     fn args_from_proto_args_file_id_signed() {
-        let signing_key = ed25519_dalek::SigningKey::generate(&mut rand::rngs::OsRng);
+        let signing_key = ed25519_dalek::SigningKey::generate(
+            &mut rand_core::UnwrapErr(rand::rngs::SysRng)
+        );
 
         let mut command_proto = rrg_proto::execute_signed_command::Command::new();
         command_proto.mut_path().set_raw_bytes(b"/foo/bar".into());
@@ -1788,7 +1794,9 @@ echo 'Hello, world!'
 
     #[test]
     fn args_from_proto_args_file_id_unsigned() {
-        let signing_key = ed25519_dalek::SigningKey::generate(&mut rand::rngs::OsRng);
+        let signing_key = ed25519_dalek::SigningKey::generate(
+            &mut rand_core::UnwrapErr(rand::rngs::SysRng)
+        );
 
         let mut command_proto = rrg_proto::execute_signed_command::Command::new();
         command_proto.mut_path().set_raw_bytes(b"/foo/bar".into());
@@ -1822,7 +1830,9 @@ echo 'Hello, world!'
 
     #[test]
     fn args_form_proto_args_mixed() {
-        let signing_key = ed25519_dalek::SigningKey::generate(&mut rand::rngs::OsRng);
+        let signing_key = ed25519_dalek::SigningKey::generate(
+            &mut rand_core::UnwrapErr(rand::rngs::SysRng)
+        );
 
         let mut command_proto = rrg_proto::execute_signed_command::Command::new();
         command_proto.mut_path().set_raw_bytes(b"/foo/bar".into());
@@ -1872,7 +1882,9 @@ echo 'Hello, world!'
 
     #[test]
     fn args_from_proto_args_unsigned_missing() {
-        let signing_key = ed25519_dalek::SigningKey::generate(&mut rand::rngs::OsRng);
+        let signing_key = ed25519_dalek::SigningKey::generate(
+            &mut rand_core::UnwrapErr(rand::rngs::SysRng)
+        );
 
         let mut command_proto = rrg_proto::execute_signed_command::Command::new();
         command_proto.mut_path().set_raw_bytes(b"/foo/bar".into());
@@ -1901,7 +1913,9 @@ echo 'Hello, world!'
 
     #[test]
     fn args_from_proto_args_unsigned_excessive() {
-        let signing_key = ed25519_dalek::SigningKey::generate(&mut rand::rngs::OsRng);
+        let signing_key = ed25519_dalek::SigningKey::generate(
+            &mut rand_core::UnwrapErr(rand::rngs::SysRng)
+        );
 
         let mut command_proto = rrg_proto::execute_signed_command::Command::new();
         command_proto.mut_path().set_raw_bytes(b"/foo/bar".into());
@@ -1932,7 +1946,9 @@ echo 'Hello, world!'
 
     #[test]
     fn args_from_proto_file_ids_unsigned_missing() {
-        let signing_key = ed25519_dalek::SigningKey::generate(&mut rand::rngs::OsRng);
+        let signing_key = ed25519_dalek::SigningKey::generate(
+            &mut rand_core::UnwrapErr(rand::rngs::SysRng)
+        );
 
         let mut command_proto = rrg_proto::execute_signed_command::Command::new();
         command_proto.mut_path().set_raw_bytes(b"/foo/bar".into());
@@ -1961,7 +1977,9 @@ echo 'Hello, world!'
 
     #[test]
     fn args_from_proto_file_ids_unsigned_excessive() {
-        let signing_key = ed25519_dalek::SigningKey::generate(&mut rand::rngs::OsRng);
+        let signing_key = ed25519_dalek::SigningKey::generate(
+            &mut rand_core::UnwrapErr(rand::rngs::SysRng)
+        );
 
         let mut command_proto = rrg_proto::execute_signed_command::Command::new();
         command_proto.mut_path().set_raw_bytes(b"/foo/bar".into());
@@ -1992,7 +2010,9 @@ echo 'Hello, world!'
 
     #[test]
     fn args_from_proto_env_signed() {
-        let signing_key = ed25519_dalek::SigningKey::generate(&mut rand::rngs::OsRng);
+        let signing_key = ed25519_dalek::SigningKey::generate(
+            &mut rand_core::UnwrapErr(rand::rngs::SysRng)
+        );
 
         let mut command_proto = rrg_proto::execute_signed_command::Command::new();
         command_proto.mut_path().set_raw_bytes(b"/foo/bar".into());
@@ -2016,7 +2036,9 @@ echo 'Hello, world!'
 
     #[test]
     fn args_from_proto_env_unsigned() {
-        let signing_key = ed25519_dalek::SigningKey::generate(&mut rand::rngs::OsRng);
+        let signing_key = ed25519_dalek::SigningKey::generate(
+            &mut rand_core::UnwrapErr(rand::rngs::SysRng)
+        );
 
         let mut command_proto = rrg_proto::execute_signed_command::Command::new();
         command_proto.mut_path().set_raw_bytes(b"/foo/bar".into());
@@ -2042,7 +2064,9 @@ echo 'Hello, world!'
 
     #[test]
     fn args_from_proto_env_unsigned_unallowed() {
-        let signing_key = ed25519_dalek::SigningKey::generate(&mut rand::rngs::OsRng);
+        let signing_key = ed25519_dalek::SigningKey::generate(
+            &mut rand_core::UnwrapErr(rand::rngs::SysRng)
+        );
 
         let mut command_proto = rrg_proto::execute_signed_command::Command::new();
         command_proto.mut_path().set_raw_bytes(b"/foo/bar".into());
@@ -2065,7 +2089,9 @@ echo 'Hello, world!'
 
     #[test]
     fn args_from_proto_env_unsigned_dup() {
-        let signing_key = ed25519_dalek::SigningKey::generate(&mut rand::rngs::OsRng);
+        let signing_key = ed25519_dalek::SigningKey::generate(
+            &mut rand_core::UnwrapErr(rand::rngs::SysRng)
+        );
 
         let mut command_proto = rrg_proto::execute_signed_command::Command::new();
         command_proto.mut_path().set_raw_bytes(b"/foo/bar".into());

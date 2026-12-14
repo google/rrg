@@ -72,7 +72,9 @@ impl FakeSession {
 
     /// Enables a command signing key in the fake session.
     pub fn with_command_signing_key(mut self) -> FakeSession {
-        let signing_key = ed25519_dalek::SigningKey::generate(&mut rand::rngs::OsRng);
+        let signing_key = ed25519_dalek::SigningKey::generate(
+            &mut rand_core::UnwrapErr(rand::rngs::SysRng)
+        );
 
         self.args.command_verification_key = Some(signing_key.verifying_key());
         self.command_signing_key = Some(signing_key);
